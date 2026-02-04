@@ -9,7 +9,7 @@ def create_card(q, a, c):
     cards.append({"question": q, "answer": a, "category": c})
 
     with open("cards.json", "w") as f:
-        json.dump(cards, f)
+        json.dump(cards, f, indent=4)
 
 def main():
     print("1. Play Quiz")
@@ -21,24 +21,18 @@ def main():
         used_cards = []
         with open("cards.json", "r") as f:
             cards = json.load(f)
-        while True:
-            if len(used_cards) == len(cards):
-                break
-            input("Press a key to continue...")
-            card = 0
-            while card in used_cards:
-                card = random.randint(0, len(cards) - 1)
-            used_cards.append(card)
-            print("\nCategory: " + cards[card]["category"])
-            print("Question: " + cards[card]["question"])
+        input("Press a key to continue...")
+        for card in cards:
+            print("\nCategory: " + card["category"])
+            print("Question: " + card["question"])
             user_answer = input("Answer: ")
-            if user_answer.lower() == cards[card]["answer"].lower():
+            if user_answer.lower() == card["answer"].lower():
                 print("Correct! +1 points.")
                 score += 1
             elif user_answer.lower() == "quit":
                 sys.exit()
             else:
-                print("Wrong answer. The answer is: " + cards[card]["answer"])
+                print("Wrong answer. The answer is: " + card["answer"])
         print("You finished!")
         print("Your score: " + str(score) + " / " + str(len(cards)))
         answer = input("Would you like to play again? (y/n): ")
