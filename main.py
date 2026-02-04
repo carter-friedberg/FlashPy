@@ -3,8 +3,11 @@ import sys
 import random
 
 def create_card(q, a, c):
-    with open("cards.json", "r") as f:
-        cards = json.load(f)
+    try:
+        with open("cards.json", "r") as f:
+            cards = json.load(f)
+    except (FileNotFoundError, json.decoder.JSONDecodeError):
+        cards = []
 
     cards.append({"question": q, "answer": a, "category": c})
 
