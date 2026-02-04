@@ -1,0 +1,17 @@
+[
+  {
+    "question": "What is the keyword to define a function in Python?",
+    "answer": "def",
+    "category": "Python"
+  },
+  {
+    "question": "Which data type is used for True/False values?",
+    "answer": "boolean",
+    "category": "Python"
+  },
+  {
+    "question": "What is the result of 2 ** 3?",
+    "answer": "8",
+    "category": "Math"
+  }
+]
